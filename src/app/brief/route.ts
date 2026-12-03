@@ -124,8 +124,15 @@ async function send(body: z.infer<typeof SendBody>) {
 
 export async function POST(req: Request) {
   // same-site only: the form is the only client
+  // browsers always send Origin on this fetch: a request without one is a script, not the form
   const origin = req.headers.get('origin')
-  if (origin && new URL(origin).host !== req.headers.get('host')) return json({ error: 'origin' }, 403)
+  let sameSite = false
+  try {
+    sameSite = !!origin && new URL(origin).host === req.headers.get('host')
+  } catch {
+    /* malformed Origin */
+  }
+  if (!sameSite) return json({ error: 'origin' }, 403)
   if (!(await enabled())) return json({ error: 'off' }, 404)
 
   let raw: unknown
