@@ -3,11 +3,13 @@ import { Resend } from 'resend'
 import { z } from 'zod'
 import { payload } from '@/lib/data'
 import { BRIEF_FIELDS, LIMITS, REPLY_SCHEMA, Reply, SYSTEM, SendBody, Turn } from '@/lib/brief'
+import { isUnstated } from '@/lib/brief-shared'
 
 /**
  * The brief assistant's server side (components/BriefAssistant.tsx).
  * POST { action: 'chat', turns }         → the next question (or the finished brief) from Claude
- * POST { action: 'send', turns, brief, name, contact } → saved in Briefs, then mailed to Settings → email
+ * POST { action: 'send', turns, brief, name, contact } → saved in Briefs, then mailed to Settings → email,
+ *   then handed to MyBase as a lead when MYBASE_LEAD_URL is set (the address from MyBase → הגדרות המרחב → קליטת לידים)
  * Lives at /brief, outside the (frontend) group: a route handler, not a page. Off unless Settings → briefAssistant
  * is on and ANTHROPIC_API_KEY is set.
  */
@@ -104,7 +106,7 @@ async function send(body: z.infer<typeof SendBody>) {
       '',
       ...BRIEF_FIELDS.map(([k, label]) => `${label}: ${brief[k]}`),
       '',
-      '— השיחה —',
+      '- השיחה -',
       ...turns.map((t) => `${t.role === 'user' ? 'גולש' : 'עוזר'}: ${t.text}`),
     ]
     const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : undefined
@@ -119,7 +121,35 @@ async function send(body: z.infer<typeof SendBody>) {
     else mailed = true
   }
   if (mailed) await p.update({ collection: 'briefs', id: doc.id, data: { mailed: true }, overrideAccess: true })
+  await toMyBase(doc.id, name, contact, brief)
   return json({ ok: true })
+}
+
+/**
+ * The brief also lands in MyBase, Ravit's work app, as a lead: a contact, a task to get back to them, an alert.
+ * Best effort: by now the brief is saved here and mailed, so a MyBase that is slow or down changes nothing for the
+ * visitor. The address holds a secret key, so it lives in the environment and is never logged.
+ */
+async function toMyBase(id: string | number, name: string, contact: string, brief: z.infer<typeof SendBody>['brief']) {
+  const url = process.env.MYBASE_LEAD_URL
+  if (!url) return
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        source: 'mymuse.co.il',
+        external_id: `brief-${id}`, // MyBase takes the same brief only once
+        name,
+        contact,
+        fields: Object.fromEntries(BRIEF_FIELDS.map(([k, label]) => [label, brief[k]] as const).filter(([, v]) => v && !isUnstated(v))),
+      }),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) console.error('brief: MyBase answered', res.status)
+  } catch (err) {
+    console.error('brief: MyBase', err instanceof Error ? err.name : 'error')
+  }
 }
 
 export async function POST(req: Request) {
