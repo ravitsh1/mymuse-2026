@@ -9,9 +9,22 @@ const dirname = path.dirname(__filename)
 const nextConfig: NextConfig = {
   // proxy.ts strips trailing slashes itself, so old-site URLs (/portfolio/x/) redirect in one hop
   skipTrailingSlashRedirect: true,
+  poweredByHeader: false,
   // every response off the real domain (vercel.app, previews) says noindex — the old site keeps ranking until launch
   async headers() {
     return [
+      // browser security headers on every response. Framing only by our own pages (the admin's live preview);
+      // no camera / microphone / location; no MIME sniffing. HSTS comes from Vercel.
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+        ],
+      },
       {
         source: '/:path*',
         missing: [{ type: 'host', value: '(www\\.)?mymuse\\.co\\.il' }],
