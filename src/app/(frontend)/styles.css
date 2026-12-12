@@ -855,3 +855,29 @@ html[data-brand] .visual .word { display: none }
   .st-images.two img, .st-images.two video { aspect-ratio: auto; height: auto }
   .st-next a { aspect-ratio: 4 / 5 }
 }
+/* the stories lobby (/stories): the newest story big, then two a row */
+.st-kicker a { color: inherit; text-decoration: none }
+.st-kicker a:hover { text-decoration: underline }
+.sl-list { list-style: none; margin: clamp(48px, 6vw, 80px) auto 0; padding: 0 clamp(16px, 4vw, 40px); max-width: 1300px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px) }
+.sl-card.big { grid-column: 1 / -1 }
+.sl-card a { display: grid; gap: 18px; color: inherit; text-decoration: none }
+.sl-card.big a { grid-template-columns: 1.4fr 1fr; align-items: center; gap: clamp(20px, 4vw, 56px) }
+.sl-media { display: block; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; background: color-mix(in srgb, var(--p-ink) 8%, transparent) }
+.sl-media img, .sl-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .6s cubic-bezier(.2,.8,.2,1) }
+.sl-card a:hover .sl-media img { scale: 1.03 }
+.sl-text { display: grid; gap: 10px }
+.sl-text small { font-size: 14px; color: var(--p-acc-sm); letter-spacing: .02em }
+.sl-draft { font-style: normal; background: #e1f450; color: #1b0d2d; padding: 0 8px; border-radius: 999px; margin-inline-start: 8px }
+.sl-card.flip a { grid-template-columns: 1fr 1.4fr }
+.sl-card.flip .sl-media { order: 2 }
+.sl-text b { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 3.6vw, 52px); line-height: .95 }
+.sl-card.big .sl-text b { font-size: clamp(44px, 5.6vw, 84px) }
+.sl-text b em { font-style: normal; color: var(--b-word) }
+.sl-sub { font-size: 18px; line-height: 1.55; max-width: 40ch }
+.sl-card a:focus-visible { outline: 3px solid var(--p-acc-lg, var(--p-acc)); outline-offset: 8px; border-radius: 24px }
+@media (prefers-reduced-motion: reduce) { .sl-media img { transition: none } }
+@media (max-width: 720px) {
+  .sl-list { grid-template-columns: 1fr }
+  .sl-card.big a, .sl-card.flip a { grid-template-columns: 1fr }
+  .sl-card.flip .sl-media { order: 0 }
+}

@@ -31,7 +31,7 @@ export async function GET() {
     out.push(`- [${line(p.title)}](${abs(`/portfolio/${p.slug}`)})${about ? `: ${about}` : ''}`)
   }
   if (stories.length) {
-    out.push('', '## סיפורים ומאמרים', '')
+    out.push('', '## סיפורים ומאמרים', '', `- [מהסטודיו: כל הסיפורים](${abs('/stories')})`)
     for (const s of stories) out.push(`- [${line(s.title.replace(/\*/g, ''))}](${abs(`/stories/${s.slug}`)})${s.subtitle ? `: ${line(s.subtitle)}` : ''}`)
   }
   out.push('', '## יצירת קשר', '')
