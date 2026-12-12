@@ -7,7 +7,7 @@ import { CookieNotice } from '@/components/CookieNotice'
 import { VeeWidget } from '@/components/VeeWidget'
 import { brandColorVars, getPage, getSettings, sitePalette } from '@/lib/data'
 import { indexable } from '@/lib/site'
-import { SITE_URL } from '@/lib/seo'
+import { HOME_TITLE, SITE_URL } from '@/lib/seo'
 import { THEME_COLOR } from '@/lib/brand'
 import './styles.css'
 
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
     robots: live ? { index: true, follow: true } : { index: false, follow: false },
-    title: { default: 'MyMuse | עיצוב, בנייה ופיתוח אתרים בהתאמה אישית', template: '%s · MyMuse' },
+    title: { default: HOME_TITLE, template: '%s · MyMuse' },
     description: s.metaDescription ?? undefined,
     openGraph: { siteName: 'MyMuse', locale: 'he_IL', type: 'website' },
     // Google Search Console ownership (property https://mymuse.co.il/, HTML-tag method; Settings → גוגל ושיתוף):

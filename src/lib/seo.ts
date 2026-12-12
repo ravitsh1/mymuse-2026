@@ -4,6 +4,8 @@ import { asMedia, mediaUrl } from './media'
 /** The live address. Canonicals, sitemap and share tags always point here (the *.vercel.app copy is noindex). */
 export const SITE_URL = 'https://mymuse.co.il'
 export const SITE_NAME = 'MyMuse'
+/** The home page's title, also the share title (WhatsApp, Facebook) of any page without its own. */
+export const HOME_TITLE = 'MyMuse | עיצוב, בנייה ופיתוח אתרים בהתאמה אישית'
 export const DEFAULT_DESCRIPTION =
   'MyMuse הוא סטודיו לתכנון, עיצוב ופיתוח אתרים בהתאמה אישית מאז 2010. עיצוב, פתרונות טכנולוגיים וליווי מתמשך לעסקים, מהתכנון ועד אחרי ההשקה.'
 
@@ -35,6 +37,9 @@ export function pageMetadata({
 }): Metadata {
   const desc = (description || '').trim() || DEFAULT_DESCRIPTION
   const url = abs(path)
+  // the share card says what the page is and whose it is, like the browser tab: "יקב אמפורה · MyMuse", and on the
+  // home page the studio's full line (a bare "MyMuse" told nothing in WhatsApp and Facebook)
+  const shareTitle = title ? `${title} · ${SITE_NAME}` : HOME_TITLE
   return {
     metadataBase: new URL(SITE_URL),
     ...(title ? { title } : {}),
@@ -44,12 +49,12 @@ export function pageMetadata({
       type,
       url,
       siteName: SITE_NAME,
-      title: title || SITE_NAME,
+      title: shareTitle,
       description: desc,
       locale: 'he_IL',
-      images: image ? [{ url: image.url, width: image.width, height: image.height, alt: title || SITE_NAME }] : undefined,
+      images: image ? [{ url: image.url, width: image.width, height: image.height, alt: shareTitle }] : undefined,
     },
-    twitter: { card: image ? 'summary_large_image' : 'summary', title: title || SITE_NAME, description: desc, images: image ? [image.url] : undefined },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title: shareTitle, description: desc, images: image ? [image.url] : undefined },
   }
 }
 
