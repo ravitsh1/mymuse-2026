@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom'
 
 const LINKS = [
   { href: '/work', label: 'עבודות' },
+  { href: '/stories', label: 'מהסטודיו' },
   { href: '/#services', label: 'שירותים' },
   { href: '/#about', label: 'עלינו' },
   { href: '/#contact', label: 'צור קשר' },

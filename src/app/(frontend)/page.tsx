@@ -5,11 +5,13 @@ import { JsonLd } from '@/components/JsonLd'
 import { LivePreviewRefresh } from '@/components/LivePreviewRefresh'
 import { BriefAssistant } from '@/components/BriefAssistant'
 import { BrandHero, BrandLabel, LastWordPink } from '@/components/BrandHero'
+import { StoryCard } from '@/components/StoryCard'
+import Link from 'next/link'
 import { Header } from '@/components/Header'
 import { WorkIndex } from '@/components/WorkIndex'
 import { Marquee } from '@/components/Interactive'
 import { Motion } from '@/components/Motion'
-import { accentTones, getFooterPages, getHome, getProjects, getSettings, paletteVars, sitePalette } from '@/lib/data'
+import { accentTones, getFooterPages, getHome, getProjects, getSettings, getStories, paletteVars, sitePalette } from '@/lib/data'
 import { abs, ORG_ID, orgLd, pageMetadata, shareImageOf } from '@/lib/seo'
 
 /** how many selected projects the home page lists before the link to /work */
@@ -21,12 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [projects, home, settings, pages, sp] = await Promise.all([
+  const [projects, home, settings, pages, sp, stories] = await Promise.all([
     getProjects(),
     getHome(),
     getSettings(),
     getFooterPages(),
     searchParams,
+    getStories(),
   ])
   // the service filter lives on /work now; old links (/?service=ux#work) go there
   if (typeof sp.service === 'string') redirect(`/work?service=${encodeURIComponent(sp.service)}`)
@@ -139,9 +142,31 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </section>
         )}
 
+        {/* stories (/stories): the first three in the admin order, once there are three published */}
+        {stories.length >= 3 && (
+          <section className="h-stories" id="stories" aria-labelledby="sth">
+            <div className="wrap">
+              {brand && <BrandLabel n={4}>From the studio</BrandLabel>}
+              <h2 id="sth">
+                <LastWordPink text="סיפורים מהסטודיו" />
+              </h2>
+            </div>
+            <ul className="sl-list three" role="list">
+              {stories.slice(0, 3).map((s) => (
+                <StoryCard key={s.id} s={s} sizes="(max-width: 720px) 100vw, 420px" />
+              ))}
+            </ul>
+            <div className="ix-more wrap">
+              <Link className="go" href="/stories">
+                לכל הסיפורים
+              </Link>
+            </div>
+          </section>
+        )}
+
         {quotes.length > 0 && (
           <section className="quotes wrap" id="testimonials" aria-labelledby="qth">
-            {brand && <BrandLabel n={4}>Testimonials</BrandLabel>}
+            {brand && <BrandLabel n={stories.length >= 3 ? 5 : 4}>Testimonials</BrandLabel>}
             <h2 id="qth">{home.testimonialsTitle || 'מה אומרים עלינו'}</h2>
             <ul className="quote-list">
               {quotes.map((q, k) => (
@@ -171,7 +196,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         {!!home.clients?.length && <Marquee names={home.clients.map((c) => c.name)} />}
 
         <section className="contact wrap" id="contact" aria-labelledby="cth">
-          {brand && <BrandLabel n={quotes.length ? 5 : 4}>Contact</BrandLabel>}
+          {brand && <BrandLabel n={4 + (stories.length >= 3 ? 1 : 0) + (quotes.length ? 1 : 0)}>Contact</BrandLabel>}
           <h2 id="cth">
             <LastWordPink text={home.contactTitle || 'נדבר?'} />
           </h2>

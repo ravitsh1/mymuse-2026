@@ -875,9 +875,16 @@ html[data-brand] .visual .word { display: none }
 .sl-text b em { font-style: normal; color: var(--b-word) }
 .sl-sub { font-size: 18px; line-height: 1.55; max-width: 40ch }
 .sl-card a:focus-visible { outline: 3px solid var(--p-acc-lg, var(--p-acc)); outline-offset: 8px; border-radius: 24px }
+/* home: the first three stories, three a row */
+.h-stories { padding-block: clamp(40px, 8vw, 90px) }
+.sl-list.three { grid-template-columns: repeat(3, 1fr); margin-top: clamp(28px, 4vw, 48px) }
+.sl-list.three .sl-text b { font-size: clamp(28px, 2.6vw, 38px) }
+.sl-list.three .sl-sub { font-size: 16px }
+@media (max-width: 1000px) { .sl-list.three { grid-template-columns: 1fr 1fr } .sl-list.three .sl-card:nth-child(3) { display: none } }
 @media (prefers-reduced-motion: reduce) { .sl-media img { transition: none } }
 @media (max-width: 720px) {
-  .sl-list { grid-template-columns: 1fr }
+  .sl-list, .sl-list.three { grid-template-columns: 1fr }
+  .sl-list.three .sl-card:nth-child(3) { display: block }
   .sl-card.big a, .sl-card.flip a { grid-template-columns: 1fr }
   .sl-card.flip .sl-media { order: 0 }
 }
