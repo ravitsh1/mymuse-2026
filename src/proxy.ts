@@ -52,7 +52,27 @@ const legacyTarget = (raw: string): string | null => {
   // only old slugs are mapped: new slugs (/portfolio/jullius) must pass through untouched
   if (m && m[1] in LEGACY_PROJECTS) return LEGACY_PROJECTS[m[1]] ? `/portfolio/${LEGACY_PROJECTS[m[1]]}` : '/work'
   if (/^\/portfolio_(category|tag)(\/|$)/.test(path)) return '/work'
+  // WordPress archives (blog categories, tags, author pages, the home page's /page/N): no counterpart here, so home
+  // (Search Console 404s, mapping approved by Ravit 2026-12-12)
+  if (/^\/(category|tag|author|page)(\/|$)/.test(path)) return '/'
   return null
+}
+
+/**
+ * Old-site addresses that are gone for good: answered 410, so Google drops them quickly instead of retrying a 404
+ * (approved 2026-12-12). The WordPress theme's sample posts (/2020/12/07/…, architecture and interior design, which
+ * have nothing to do with the studio), the 2016–2019 landing pages, feeds and WordPress internals.
+ */
+const isGone = (raw: string) => {
+  const path = raw.toLowerCase()
+  return (
+    /^\/(19|20)\d{2}(\/|$)/.test(path) || // dated blog posts and their archives
+    /^\/landingpages(\/|$)/.test(path) ||
+    /^\/wp-(content|admin|includes|json)(\/|$)/.test(path) ||
+    /^\/(wp-login\.php|xmlrpc\.php|wp-cron\.php)$/.test(path) ||
+    /(^|\/)feed$/.test(path) || // /feed and any …/feed/
+    path === '/*' // a literal "*" that Search Console picked up from an old robots.txt pattern
+  )
 }
 
 /**
@@ -81,11 +101,27 @@ export function proxy(req: NextRequest) {
     const [path, hash = ''] = legacy.split('#')
     return NextResponse.redirect(to(req, path, hash && `#${hash}`), 301)
   }
+  if (isGone(decoded)) {
+    return new NextResponse('410 Gone: this page was removed from mymuse.co.il.', {
+      status: 410,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+    })
+  }
   if (bare !== pathname) return NextResponse.redirect(to(req, bare), 308)
   return NextResponse.next()
 }
 
 export const config = {
-  // everything except admin, api, Next internals and files with an extension
-  matcher: ['/((?!admin|api|_next|.*\\.[\\w]+$).*)'],
+  // everything except admin, api, Next internals and files with an extension; plus the old WordPress paths that
+  // do end in one (uploads, scripts, /landingpages/…/index.htm, wp-login.php), so they get their 410 too
+  matcher: [
+    '/((?!admin|api|_next|.*\\.[\\w]+$).*)',
+    '/wp-content/:path*',
+    '/wp-includes/:path*',
+    '/wp-admin/:path*',
+    '/landingpages/:path*',
+    '/wp-login.php',
+    '/xmlrpc.php',
+    '/wp-cron.php',
+  ],
 }
