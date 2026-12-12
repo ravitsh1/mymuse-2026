@@ -30,6 +30,12 @@ export const getStories = cache(async () => {
   return res.docs
 })
 
+/** Every story, drafts too, in the admin order: the lobby as a logged-in editor sees it. */
+export const getAllStories = cache(async () => {
+  const res = await (await payload()).find({ collection: 'stories', sort: '_order', depth: 1, limit: 100 })
+  return res.docs
+})
+
 /** One story by its address, published or not (the page decides who may see a draft). */
 export const getStory = cache(async (slug: string) => {
   const res = await (await payload()).find({ collection: 'stories', where: { slug: { equals: slug } }, depth: 2, limit: 1 })

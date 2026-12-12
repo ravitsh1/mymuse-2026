@@ -10,13 +10,12 @@ import { LivePreviewRefresh } from '@/components/LivePreviewRefresh'
 import { MediaEl } from '@/components/Visual'
 import { getFooterPages, getProjects, getSettings, getStories, getStory, paletteVars, payload, sitePalette } from '@/lib/data'
 import { asMedia } from '@/lib/media'
-import { lexicalToText } from '@/lib/richtext'
+import { KIND, readingLabel, readingMinutes } from '@/lib/stories'
 import { abs, ORG_ID, pageMetadata, shareImageOf } from '@/lib/seo'
 import type { Media, Project, Story } from '@/payload-types'
 
 type Props = { params: Promise<{ slug: string }> }
 
-const KIND = { case: 'סיפור פרויקט', article: 'מאמר' } as const
 const CTA = 'יש לכם רעיון או תהליך *שמחכה לסדר?*'
 
 /** A draft is visible only to someone logged in to the admin (live preview, checking it before publishing). */
@@ -99,10 +98,7 @@ export default async function StoryPage({ params }: Props) {
   const site = sitePalette(settings)
   const cover = asMedia(story.cover)
   const project = typeof story.project === 'object' ? (story.project as Project | null) : null
-  // words in the text and in the blocks (the highlighted box, a quote), at about 180 a minute
-  const blockText = JSON.stringify(story.body ?? {}).match(/"(?:text|title|quote|label)":"([^"]*)"/g)?.join(' ') ?? ''
-  const words = (lexicalToText(story.body) + ' ' + blockText).split(/\s+/).filter(Boolean).length
-  const minutes = Math.max(1, Math.round(words / 180))
+  const minutes = readingMinutes(story.body)
   const i = stories.findIndex((s) => s.id === story.id)
   const next = i >= 0 && stories.length > 1 ? stories[(i + 1) % stories.length] : null
   const nextCover = next ? asMedia(next.cover) : null
@@ -118,7 +114,9 @@ export default async function StoryPage({ params }: Props) {
               טיוטה: רק מי שמחובר לניהול רואה את העמוד הזה. מסמנים &quot;פורסם&quot; בניהול כדי שיופיע באתר.
             </p>
           )}
-          <p className="st-kicker">{kicker}</p>
+          <p className="st-kicker">
+            <a href="/stories">מהסטודיו</a> · {kicker}
+          </p>
           <h1 id="pt" tabIndex={-1}>
             <Emph text={story.title} />
           </h1>
@@ -132,7 +130,7 @@ export default async function StoryPage({ params }: Props) {
             ))}
             <div>
               <dt>זמן קריאה</dt>
-              <dd>{minutes === 1 ? 'דקה' : `${minutes} דקות`}</dd>
+              <dd>{readingLabel(minutes)}</dd>
             </div>
           </dl>
         </header>
@@ -201,7 +199,8 @@ export default async function StoryPage({ params }: Props) {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'MyMuse', item: abs('/') },
-                { '@type': 'ListItem', position: 2, name: plainEmph(story.title), item: abs(`/stories/${story.slug}`) },
+                { '@type': 'ListItem', position: 2, name: 'מהסטודיו', item: abs('/stories') },
+                { '@type': 'ListItem', position: 3, name: plainEmph(story.title), item: abs(`/stories/${story.slug}`) },
               ],
             },
           ]}

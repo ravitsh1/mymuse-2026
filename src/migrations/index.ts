@@ -74,6 +74,7 @@ import * as migration_20261121_084537_project_body from './20261121_084537_proje
 import * as migration_20261212_103404_stories from './20261212_103404_stories';
 
 import * as migration_20261212_200000_first_story from './20261212_200000_first_story';
+import * as migration_20261212_210000_mybase_story from './20261212_210000_mybase_story';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -449,5 +450,10 @@ export const migrations = [
     up: migration_20261212_200000_first_story.up,
     down: migration_20261212_200000_first_story.down,
     name: '20261212_200000_first_story',
+  },
+  {
+    up: migration_20261212_210000_mybase_story.up,
+    down: migration_20261212_210000_mybase_story.down,
+    name: '20261212_210000_mybase_story',
   },
 ];
