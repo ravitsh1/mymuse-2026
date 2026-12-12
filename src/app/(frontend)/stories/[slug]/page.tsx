@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
-import { Emph, plainEmph } from '@/components/Emph'
+import { Emph, keepMaqaf, plainEmph } from '@/components/Emph'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { JsonLd } from '@/components/JsonLd'
@@ -53,16 +53,16 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
         {(node.fields.items ?? []).map((it, k) => (
           <div key={k}>
             <b dir="ltr">{it.value}</b>
-            <span>{it.label}</span>
+            <span>{keepMaqaf(it.label ?? '')}</span>
           </div>
         ))}
       </div>
     ),
     decision: ({ node }: { node: { fields: DecisionFields } }) => (
       <section className="st-decision st-full">
-        {node.fields.label && <span className="st-label">{node.fields.label}</span>}
-        <h3>{node.fields.title}</h3>
-        {node.fields.text && <p>{node.fields.text}</p>}
+        {node.fields.label && <span className="st-label">{keepMaqaf(node.fields.label)}</span>}
+        <h3>{keepMaqaf(node.fields.title ?? '')}</h3>
+        {node.fields.text && <p>{keepMaqaf(node.fields.text)}</p>}
       </section>
     ),
     images: ({ node }: { node: { fields: ImagesFields } }) => {
@@ -79,7 +79,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
     },
     quote: ({ node }: { node: { fields: QuoteFields } }) => (
       <figure className="st-quote st-full">
-        <blockquote>{node.fields.quote}</blockquote>
+        <blockquote>{keepMaqaf(node.fields.quote ?? '')}</blockquote>
         {(node.fields.name || node.fields.role) && (
           <figcaption>
             {node.fields.name && <b>{node.fields.name}</b>}

@@ -855,6 +855,8 @@ html[data-brand] .visual .word { display: none }
   .st-images.two img, .st-images.two video { aspect-ratio: auto; height: auto }
   .st-next a { aspect-ratio: 4 / 5 }
 }
+/* a word joined by a maqaf stays on one line (components/Emph.tsx keepMaqaf) */
+.nw { white-space: nowrap }
 /* the stories lobby (/stories): the newest story big, then two a row */
 .st-kicker a { color: inherit; text-decoration: none }
 .st-kicker a:hover { text-decoration: underline }
