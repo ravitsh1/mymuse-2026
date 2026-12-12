@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Karantina } from 'next/font/google'
 import React from 'react'
 import { Analytics } from '@/components/Analytics'
+import { LeadTracking } from '@/components/LeadTracking'
 import { CookieNotice } from '@/components/CookieNotice'
 import { VeeWidget } from '@/components/VeeWidget'
 import { brandColorVars, getPage, getSettings, sitePalette } from '@/lib/data'
@@ -56,6 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         )}
         <VeeWidget />
         <Analytics id={settings.gaId} />
+        <LeadTracking />
       </body>
     </html>
   )
