@@ -5,9 +5,9 @@ import { asMedia, mediaUrl } from './media'
 export const SITE_URL = 'https://mymuse.co.il'
 export const SITE_NAME = 'MyMuse'
 /** The home page's title, also the share title (WhatsApp, Facebook) of any page without its own. */
-export const HOME_TITLE = 'MyMuse | עיצוב, בנייה ופיתוח אתרים בהתאמה אישית'
+export const HOME_TITLE = 'בניית אתרים בהתאמה אישית | MyMuse, סטודיו מאז 2010'
 export const DEFAULT_DESCRIPTION =
-  'MyMuse הוא סטודיו לתכנון, עיצוב ופיתוח אתרים בהתאמה אישית מאז 2010. עיצוב, פתרונות טכנולוגיים וליווי מתמשך לעסקים, מהתכנון ועד אחרי ההשקה.'
+  'סטודיו לעיצוב ובניית אתרים, חנויות ומערכות בהתאמה אישית מאז 2010. אתרים מהירים ונגישים, עם ליווי גם אחרי ההשקה. צפו בעבודות וקבעו פגישת היכרות.'
 
 export const abs = (path: string) => new URL(path, SITE_URL).toString()
 

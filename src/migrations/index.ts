@@ -88,6 +88,7 @@ import * as migration_20261212_310000_wordpress_article_cover_3bears from './202
 import * as migration_20261212_320000_story_covers from './20261212_320000_story_covers';
 import * as migration_20261212_330000_mybase_story_more from './20261212_330000_mybase_story_more';
 import * as migration_20261212_340000_google_articles from './20261212_340000_google_articles';
+import * as migration_20261212_350000_home_meta_description from './20261212_350000_home_meta_description';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -533,5 +534,10 @@ export const migrations = [
     up: migration_20261212_340000_google_articles.up,
     down: migration_20261212_340000_google_articles.down,
     name: '20261212_340000_google_articles',
+  },
+  {
+    up: migration_20261212_350000_home_meta_description.up,
+    down: migration_20261212_350000_home_meta_description.down,
+    name: '20261212_350000_home_meta_description',
   },
 ];
