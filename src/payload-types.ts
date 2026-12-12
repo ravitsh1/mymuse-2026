@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     projects: Project;
+    stories: Story;
     categories: Category;
     pages: Page;
     media: Media;
@@ -81,6 +82,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    stories: StoriesSelect<false> | StoriesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -286,6 +288,82 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * סיפורי פרויקטים ומאמרים. סיפור שלא סומן "פורסם" נראה רק למי שמחובר לניהול.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stories".
+ */
+export interface Story {
+  id: number;
+  _order?: string | null;
+  /**
+   * מילים בין כוכביות מקבלות את צבע ההדגשה: מההזמנה במייל ועד *המסירה בדלת.*
+   */
+  title: string;
+  /**
+   * באנגלית, בלי רווחים. למשל delivery-ai → /stories/delivery-ai
+   */
+  slug: string;
+  kind: 'case' | 'article';
+  /**
+   * בתווית מעל הכותרת
+   */
+  topic?: string | null;
+  subtitle?: string | null;
+  /**
+   * מתחת לכותרת: לקוח, מה בנינו, שירותים. זמן הקריאה מחושב לבד.
+   */
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  cover?: (number | null) | Media;
+  /**
+   * כותרות ביניים (H2), פסקאות ורשימות. בכפתור + אפשר להוסיף: מספרים גדולים, תיבה מודגשת, תמונות ברוחב מלא, ציטוט.
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * מעל כפתור "ספרו לי". מילים בין כוכביות מודגשות. ריק = "יש לכם רעיון או תהליך *שמחכה לסדר?*"
+   */
+  cta?: string | null;
+  /**
+   * ריק = הכותרת
+   */
+  metaTitle?: string | null;
+  /**
+   * מה שמופיע מתחת לקישור בגוגל ובשיתוף. 120–160 תווים: מה יש בעמוד ולמי. ריק = שורת המשנה.
+   */
+  metaDescription?: string | null;
+  /**
+   * בלי סימון: הסיפור נראה רק למי שמחובר לניהול, ולא מופיע בגוגל.
+   */
+  published?: boolean | null;
+  publishedAt?: string | null;
+  /**
+   * קישור הדדי: בעמוד הפרויקט יופיע כרטיס "לסיפור המלא".
+   */
+  project?: (number | null) | Project;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * עמודי טקסט כמו הצהרת נגישות ומדיניות פרטיות.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -406,6 +484,10 @@ export interface PayloadLockedDocument {
         value: number | Project;
       } | null)
     | ({
+        relationTo: 'stories';
+        value: number | Story;
+      } | null)
+    | ({
         relationTo: 'categories';
         value: number | Category;
       } | null)
@@ -506,6 +588,35 @@ export interface ProjectsSelect<T extends boolean = true> {
   bg?: T;
   ink?: T;
   accent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stories_select".
+ */
+export interface StoriesSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  slug?: T;
+  kind?: T;
+  topic?: T;
+  subtitle?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  cover?: T;
+  body?: T;
+  cta?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  published?: T;
+  publishedAt?: T;
+  project?: T;
   updatedAt?: T;
   createdAt?: T;
 }

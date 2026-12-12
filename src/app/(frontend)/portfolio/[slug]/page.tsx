@@ -7,8 +7,9 @@ import { Motion } from '@/components/Motion'
 import { NextCard } from '@/components/NextCard'
 import { LivePreviewRefresh } from '@/components/LivePreviewRefresh'
 import { JsonLd } from '@/components/JsonLd'
+import { Emph, plainEmph } from '@/components/Emph'
 import { MediaEl, Visual } from '@/components/Visual'
-import { getFooterPages, getProjects, getSettings, isHiddenProject, nextProject, paletteVars, projectPalette } from '@/lib/data'
+import { getFooterPages, getProjects, getSettings, getStoryForProject, isHiddenProject, nextProject, paletteVars, projectPalette } from '@/lib/data'
 import { asMedia } from '@/lib/media'
 import { abs, ORG_ID, pageMetadata, shareImageOf } from '@/lib/seo'
 import type { Media } from '@/payload-types'
@@ -52,17 +53,6 @@ function splitCredits(text: string | null | undefined) {
   return out.filter((c) => c.value)
 }
 
-/** "*word*" in the CMS becomes the accent-coloured word. */
-function Emph({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(\*[^*]+\*)/g).map((part, k) =>
-        part.startsWith('*') && part.endsWith('*') ? <em key={k}>{part.slice(1, -1)}</em> : part,
-      )}
-    </>
-  )
-}
-
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
   const [projects, settings, pages] = await Promise.all([getProjects(), getSettings(), getFooterPages()])
@@ -80,6 +70,7 @@ export default async function ProjectPage({ params }: Props) {
   // a wide second screen gets a wider frame on mobile; a phone screenshot keeps the narrow one
   const g2Wide = !!g2?.width && !!g2?.height && g2.width > g2.height
   const credits = splitCredits(p.credit)
+  const story = await getStoryForProject(p.id)
 
   return (
     <div className="site" data-site data-page="project" data-bg={c.bg} data-ink={c.ink} data-acc={c.acc} style={paletteVars(c)}>
@@ -170,6 +161,18 @@ export default async function ProjectPage({ params }: Props) {
             {g2 ? <MediaEl m={g2} sizes={`(max-width: 720px) ${g2Wide ? 80 : 44}vw, min(38vw, 480px)`} quality={90} /> : <MockWindow />}
           </div>
         </section>
+
+        {story && (
+          <aside className="p-story wrap" aria-label="סיפור הפרויקט">
+            <a href={`/stories/${story.slug}`}>
+              <span>
+                <small>הסיפור המלא</small>
+                <b>{plainEmph(story.title)}</b>
+              </span>
+              <span aria-hidden="true">←</span>
+            </a>
+          </aside>
+        )}
 
         {p.statement && (
           <section className="statement wrap">

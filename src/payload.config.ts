@@ -12,6 +12,7 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Projects } from './collections/Projects'
+import { Stories } from './collections/Stories'
 import { Categories } from './collections/Categories'
 import { Briefs } from './collections/Briefs'
 import { Pages } from './collections/Pages'
@@ -51,7 +52,7 @@ export default buildConfig({
       // each collection/global sets its own preview url (admin.livePreview.url); this enables it and sets the sizes
       url: '/',
       globals: ['home'],
-      collections: ['projects', 'pages'],
+      collections: ['projects', 'stories', 'pages'],
       breakpoints: [
         { label: 'מובייל', name: 'mobile', width: 375, height: 812 },
         { label: 'טאבלט', name: 'tablet', width: 768, height: 1024 },
@@ -63,7 +64,7 @@ export default buildConfig({
     supportedLanguages: { he },
     fallbackLanguage: 'he',
   },
-  collections: [Projects, Categories, Pages, Media, Briefs, Users],
+  collections: [Projects, Stories, Categories, Pages, Media, Briefs, Users],
   globals: [Home, Settings],
   editor: lexicalEditor(),
   secret: SECRET,

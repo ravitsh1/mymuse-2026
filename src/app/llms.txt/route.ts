@@ -1,4 +1,4 @@
-import { getFooterPages, getHome, getProjects, getSettings } from '@/lib/data'
+import { getFooterPages, getHome, getProjects, getSettings, getStories } from '@/lib/data'
 import { abs, DEFAULT_DESCRIPTION, STUDIO_ADDRESS } from '@/lib/seo'
 
 /**
@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 const line = (s?: string | null) => (s || '').replace(/\s+/g, ' ').trim()
 
 export async function GET() {
-  const [settings, home, projects, pages] = await Promise.all([getSettings(), getHome(), getProjects(), getFooterPages()])
+  const [settings, home, projects, pages, stories] = await Promise.all([getSettings(), getHome(), getProjects(), getFooterPages(), getStories()])
   const out: string[] = []
   out.push('# MyMuse', '')
   out.push(`> ${line(settings.metaDescription) || DEFAULT_DESCRIPTION}`, '')
@@ -29,6 +29,10 @@ export async function GET() {
   for (const p of projects) {
     const about = [line(p.field), line(p.lead)].filter(Boolean).join('. ')
     out.push(`- [${line(p.title)}](${abs(`/portfolio/${p.slug}`)})${about ? `: ${about}` : ''}`)
+  }
+  if (stories.length) {
+    out.push('', '## סיפורים ומאמרים', '')
+    for (const s of stories) out.push(`- [${line(s.title.replace(/\*/g, ''))}](${abs(`/stories/${s.slug}`)})${s.subtitle ? `: ${line(s.subtitle)}` : ''}`)
   }
   out.push('', '## יצירת קשר', '')
   if (settings.email) out.push(`- דוא"ל: ${settings.email}`)
