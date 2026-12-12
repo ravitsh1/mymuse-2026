@@ -71,7 +71,9 @@ import * as migration_20261118_133449_blue_default from './20261118_133449_blue_
 import * as migration_20261118_140000_share_image_v3 from './20261118_140000_share_image_v3';
 import * as migration_20261118_154023_card_colors from './20261118_154023_card_colors';
 import * as migration_20261121_084537_project_body from './20261121_084537_project_body';
+import * as migration_20261212_103404_stories from './20261212_103404_stories';
 
+import * as migration_20261212_200000_first_story from './20261212_200000_first_story';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -436,6 +438,16 @@ export const migrations = [
   {
     up: migration_20261121_084537_project_body.up,
     down: migration_20261121_084537_project_body.down,
-    name: '20261121_084537_project_body'
+    name: '20261121_084537_project_body',
+  },
+  {
+    up: migration_20261212_103404_stories.up,
+    down: migration_20261212_103404_stories.down,
+    name: '20261212_103404_stories'
+  },
+  {
+    up: migration_20261212_200000_first_story.up,
+    down: migration_20261212_200000_first_story.down,
+    name: '20261212_200000_first_story',
   },
 ];

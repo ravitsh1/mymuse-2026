@@ -18,6 +18,37 @@ export const getProjects = cache(async (): Promise<Project[]> => {
   return res.docs.map(brandProject)
 })
 
+/** Published stories in the admin (drag) order: the "next story" chain. */
+export const getStories = cache(async () => {
+  const res = await (await payload()).find({
+    collection: 'stories',
+    where: { published: { equals: true } },
+    sort: '_order',
+    depth: 1,
+    limit: 100,
+  })
+  return res.docs
+})
+
+/** One story by its address, published or not (the page decides who may see a draft). */
+export const getStory = cache(async (slug: string) => {
+  const res = await (await payload()).find({ collection: 'stories', where: { slug: { equals: slug } }, depth: 2, limit: 1 })
+  return res.docs[0] ?? null
+})
+
+/** The published story about a project, for the card on its page. */
+export const getStoryForProject = cache(async (projectId: number) => {
+  const res = await (await payload()).find({
+    collection: 'stories',
+    where: { and: [{ project: { equals: projectId } }, { published: { equals: true } }] },
+    sort: '_order',
+    depth: 0,
+    limit: 1,
+    select: { title: true, slug: true, subtitle: true },
+  })
+  return res.docs[0] ?? null
+})
+
 /** True for a project that exists but is hidden: its address sends visitors to the list instead of a 404. */
 export const isHiddenProject = cache(async (slug: string): Promise<boolean> => {
   const res = await (await payload()).find({
