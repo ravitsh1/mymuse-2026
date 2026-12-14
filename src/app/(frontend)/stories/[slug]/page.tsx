@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import { Emph, keepMaqaf, plainEmph } from '@/components/Emph'
@@ -8,7 +7,7 @@ import { Header } from '@/components/Header'
 import { JsonLd } from '@/components/JsonLd'
 import { LivePreviewRefresh } from '@/components/LivePreviewRefresh'
 import { MediaEl } from '@/components/Visual'
-import { getFooterPages, getProjects, getSettings, getStories, getStory, paletteVars, payload, sitePalette } from '@/lib/data'
+import { getFooterPages, getProjects, getSettings, getStories, getStory, paletteVars, isEditor, sitePalette } from '@/lib/data'
 import { asMedia } from '@/lib/media'
 import { KIND, readingLabel, readingMinutes } from '@/lib/stories'
 import { abs, ORG_ID, pageMetadata, shareImageOf } from '@/lib/seo'
@@ -22,8 +21,7 @@ const CTA = 'יש לכם רעיון או תהליך *שמחכה לסדר?*'
 async function visible(story: Story | null) {
   if (!story) return false
   if (story.published) return true
-  const { user } = await (await payload()).auth({ headers: await headers() })
-  return !!user
+  return isEditor()
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,3 +1,4 @@
+import { refreshSite } from '../hooks/revalidate'
 import { promises as fs } from 'fs'
 import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
@@ -25,7 +26,7 @@ export const Media: CollectionConfig = {
   labels: { singular: 'קובץ מדיה', plural: 'מדיה' },
   admin: { group: 'תוכן' },
   access: { read: () => true },
-  hooks: { beforeChange: [fillProcessedUpload] },
+  hooks: { beforeChange: [fillProcessedUpload], afterChange: [() => refreshSite()], afterDelete: [() => refreshSite()] },
   fields: [
     {
       name: 'alt',

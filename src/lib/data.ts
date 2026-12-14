@@ -1,13 +1,32 @@
 import { cache } from 'react'
+import { cookies, headers } from 'next/headers'
+import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { CMS_KEY, CMS_TAG, CMS_TTL } from '@/hooks/revalidate'
 import type { Home, Project, Setting } from '@/payload-types'
 import { BRAND, brandHome, brandProject, brandSettings } from '@/lib/brand'
 
 export const payload = cache(() => getPayload({ config }))
 
+/**
+ * CMS reads are kept in Next's data cache, so a visit (or a bot) doesn't wake the database: Neon bills compute time
+ * while it is awake. Every admin edit expires the tag (hooks/revalidate.ts); CMS_TTL is the safety net.
+ * Inside, react `cache` still dedupes calls within one render.
+ */
+const cms = <A extends unknown[], R>(key: string, fn: (...args: A) => Promise<R>) =>
+  cache(unstable_cache(fn, [...CMS_KEY, key], { tags: [CMS_TAG], revalidate: CMS_TTL }))
+
+/** Someone logged in to the admin (sees drafts). Without the login cookie there is no one to check: no database call. */
+export const isEditor = cache(async () => {
+  const jar = await cookies()
+  if (!jar.getAll().some((c) => c.name.endsWith('-token'))) return false
+  const { user } = await (await payload()).auth({ headers: await headers() })
+  return !!user
+})
+
 /** Visible projects in the order set in the admin (drag-to-reorder). This order is the "next project" chain. */
-export const getProjects = cache(async (): Promise<Project[]> => {
+export const getProjects = cms('getProjects', async (): Promise<Project[]> => {
   const res = await (await payload()).find({
     collection: 'projects',
     where: { hidden: { not_equals: true } },
@@ -19,7 +38,7 @@ export const getProjects = cache(async (): Promise<Project[]> => {
 })
 
 /** Published stories in the admin (drag) order: the "next story" chain. */
-export const getStories = cache(async () => {
+export const getStories = cms('getStories', async () => {
   const res = await (await payload()).find({
     collection: 'stories',
     where: { published: { equals: true } },
@@ -31,19 +50,19 @@ export const getStories = cache(async () => {
 })
 
 /** Every story, drafts too, in the admin order: the lobby as a logged-in editor sees it. */
-export const getAllStories = cache(async () => {
+export const getAllStories = cms('getAllStories', async () => {
   const res = await (await payload()).find({ collection: 'stories', sort: '_order', depth: 1, limit: 100 })
   return res.docs
 })
 
 /** One story by its address, published or not (the page decides who may see a draft). */
-export const getStory = cache(async (slug: string) => {
+export const getStory = cms('getStory', async (slug: string) => {
   const res = await (await payload()).find({ collection: 'stories', where: { slug: { equals: slug } }, depth: 2, limit: 1 })
   return res.docs[0] ?? null
 })
 
 /** The published story about a project, for the card on its page. */
-export const getStoryForProject = cache(async (projectId: number) => {
+export const getStoryForProject = cms('getStoryForProject', async (projectId: number) => {
   const res = await (await payload()).find({
     collection: 'stories',
     where: { and: [{ project: { equals: projectId } }, { published: { equals: true } }] },
@@ -56,7 +75,7 @@ export const getStoryForProject = cache(async (projectId: number) => {
 })
 
 /** True for a project that exists but is hidden: its address sends visitors to the list instead of a 404. */
-export const isHiddenProject = cache(async (slug: string): Promise<boolean> => {
+export const isHiddenProject = cms('isHiddenProject', async (slug: string): Promise<boolean> => {
   const res = await (await payload()).find({
     collection: 'projects',
     where: { and: [{ slug: { equals: slug } }, { hidden: { equals: true } }] },
@@ -68,17 +87,17 @@ export const isHiddenProject = cache(async (slug: string): Promise<boolean> => {
 })
 
 /** Categories in their admin (drag) order: the filter buttons on the home page. */
-export const getCategories = cache(async () => {
+export const getCategories = cms('getCategories', async () => {
   const res = await (await payload()).find({ collection: 'categories', sort: '_order', depth: 0, limit: 50 })
   return res.docs
 })
 
-export const getHome = cache(async (): Promise<Home> => brandHome(await (await payload()).findGlobal({ slug: 'home', depth: 1 })))
-export const getSettings = cache(async (): Promise<Setting> =>
+export const getHome = cms('getHome', async (): Promise<Home> => brandHome(await (await payload()).findGlobal({ slug: 'home', depth: 1 })))
+export const getSettings = cms('getSettings', async (): Promise<Setting> =>
   brandSettings(await (await payload()).findGlobal({ slug: 'settings', depth: 1 })),
 )
 
-export const getFooterPages = cache(async () => {
+export const getFooterPages = cms('getFooterPages', async () => {
   const res = await (await payload()).find({
     collection: 'pages',
     where: { inFooter: { equals: true } },
@@ -90,7 +109,7 @@ export const getFooterPages = cache(async () => {
   return res.docs
 })
 
-export const getPage = cache(async (slug: string) => {
+export const getPage = cms('getPage', async (slug: string) => {
   const res = await (await payload()).find({ collection: 'pages', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
   return res.docs[0] ?? null
 })
