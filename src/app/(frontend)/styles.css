@@ -17,6 +17,7 @@
   --chrome-bg: #1b1030;
   --f-display: var(--font-karantina, 'Karantina'), 'Talent', 'Arial Narrow', sans-serif;
   --f-body: 'Muse', 'Talent', 'Arial', sans-serif;
+  --w-body: 450; /* Muse is variable: the body weight is one number (Ravit, 2026-12-20) */
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   /* header and the two heroes: wider side margin on desktop (images stay full width) */
@@ -56,7 +57,7 @@ html[data-trial] .visual .v-shade { --cut: linear-gradient(to top, var(--v-bg) v
 /* Passion photos under a light veil of the word's colour instead of the dark one: slate text keeps 4.5:1 over a black pixel */
 html[data-trial] .ph-bgs::after { background: linear-gradient(to right, color-mix(in srgb, var(--h-bg, var(--p-bg)) 36%, transparent), color-mix(in srgb, var(--h-bg, var(--p-bg)) 10%, transparent)) }
 html[data-trial] .ph-orb { background: radial-gradient(circle at 40% 40%, var(--trial-orb), transparent 68%); opacity: .8 }
-body { margin: 0; font-family: var(--f-body); font-size: 18px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; font-synthesis: none }
+body { margin: 0; font-family: var(--f-body); font-weight: var(--w-body); font-size: 18px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; font-synthesis: none }
 img, video { max-width: 100%; display: block }
 a { color: inherit }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
@@ -169,7 +170,7 @@ html.menu-jump .site { transition: none }
 .wrap { max-width: 1100px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r) }
 .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 6vw, 90px); padding-block: clamp(70px, 12vw, 150px) }
 .intro > * { min-width: 0 }
-.lead { margin: 0; font-size: 18px; line-height: 1.6; font-weight: 400; max-width: 45ch; text-wrap: pretty }
+.lead { margin: 0; font-size: 18px; line-height: 1.6; font-weight: var(--w-body); max-width: 45ch; text-wrap: pretty }
 /* the opening text is rich text (Projects → body): paragraphs, lists, bold, links */
 .lead > * { margin: 0 }
 .lead > * + * { margin-top: .9em }
@@ -184,7 +185,7 @@ html.menu-jump .site { transition: none }
 .facts dd { margin: 0; font-size: 17px; font-weight: 600; min-width: 0; overflow-wrap: anywhere }
 /* the services a project used, as small pills */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0 }
-.tags li { padding: 4px 12px; border: 1px solid var(--p-soft); border-radius: 999px; font-size: 14px; font-weight: 400; line-height: 1.5 }
+.tags li { padding: 4px 12px; border: 1px solid var(--p-soft); border-radius: 999px; font-size: 14px; font-weight: var(--w-body); line-height: 1.5 }
 .band { position: relative; height: clamp(460px, 82vw, 1000px); overflow: hidden }
 /* parallax moves the screens past the band's top and bottom edges; clip only sideways so they are never cut off */
 @supports (overflow: clip) { .band { overflow: visible; overflow-x: clip } }
@@ -321,7 +322,7 @@ html:not(.menu-open) .site.top-light .top { color: var(--ph-light) }
 .ix-filter button[aria-pressed="true"] { background: var(--p-ink); color: var(--p-bg); border-color: var(--p-ink) }
 .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--p-soft) }
 .ix-more { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 56px) }
-.ix-more .go { margin: 0; cursor: pointer; font-size: 17px; font-weight: 400; padding: 4px 0; border: 0; border-radius: 0; background: none; text-decoration: underline; text-underline-offset: 4px }
+.ix-more .go { margin: 0; cursor: pointer; font-size: 17px; font-weight: var(--w-body); padding: 4px 0; border: 0; border-radius: 0; background: none; text-decoration: underline; text-underline-offset: 4px }
 .ix-more .go:hover { background: none; text-decoration-thickness: 2px }
 .row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-block: 10px 4px; border-bottom: 1px solid var(--p-soft); text-decoration: none; transition: opacity .35s }
 .row .rn { font-family: var(--f-display); font-weight: 700; font-size: clamp(60px, 11vw, 150px); line-height: .95; transition: transform .45s cubic-bezier(.2,.8,.2,1); min-width: 0 }
@@ -763,7 +764,7 @@ body[data-shade="none"] .site .top { background: color-mix(in srgb, var(--p-bg) 
    category buttons are regular weight, and the outlined English names are gone (hero, next-project frame, fly-in) */
 html[data-brand] :is(.b-text, .bh-text, .card p, .quote blockquote, .about-body, .ct-body, .nf-text, .prose p, .prose li) { font-size: 18px; line-height: 1.6 }
 html[data-brand] .ix-head p.b-text { font-size: 18px }
-html[data-brand] .ix-filter button { font-weight: 400 }
+html[data-brand] .ix-filter button { font-weight: var(--w-body) }
 html[data-brand] .visual .word { display: none }
 
 /* ---------- depth on entry (Motion adds .rise / .nc-turn only with motion allowed; without JS everything is simply there) ---------- */
