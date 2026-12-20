@@ -90,6 +90,7 @@ import * as migration_20261212_330000_mybase_story_more from './20261212_330000_
 import * as migration_20261212_340000_google_articles from './20261212_340000_google_articles';
 import * as migration_20261212_350000_home_meta_description from './20261212_350000_home_meta_description';
 import * as migration_20261220_100000_muse_font_story from './20261220_100000_muse_font_story';
+import * as migration_20261220_110000_muse_font_cover from './20261220_110000_muse_font_cover';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -545,5 +546,10 @@ export const migrations = [
     up: migration_20261220_100000_muse_font_story.up,
     down: migration_20261220_100000_muse_font_story.down,
     name: '20261220_100000_muse_font_story',
+  },
+  {
+    up: migration_20261220_110000_muse_font_cover.up,
+    down: migration_20261220_110000_muse_font_cover.down,
+    name: '20261220_110000_muse_font_cover',
   },
 ];
