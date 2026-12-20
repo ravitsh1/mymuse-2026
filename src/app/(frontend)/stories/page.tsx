@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Emph, plainEmph } from '@/components/Emph'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { JsonLd } from '@/components/JsonLd'
 import { StoryCard } from '@/components/StoryCard'
-import { getAllStories, getFooterPages, getProjects, getSettings, getStories, paletteVars, payload, sitePalette } from '@/lib/data'
+import { getAllStories, getFooterPages, getProjects, getSettings, getStories, paletteVars, isEditor, sitePalette } from '@/lib/data'
 import { abs, ORG_ID, pageMetadata, shareImageOf } from '@/lib/seo'
 
 const TITLE = 'מהסטודיו'
@@ -14,8 +13,7 @@ const LEAD = 'סיפורי פרויקטים ומאמרים: מה בנינו, א�
 
 /** Published stories for everyone; drafts too (marked) for someone logged in to the admin. */
 async function list() {
-  const { user } = await (await payload()).auth({ headers: await headers() })
-  return user ? getAllStories() : getStories()
+  return (await isEditor()) ? getAllStories() : getStories()
 }
 
 export async function generateMetadata(): Promise<Metadata> {
