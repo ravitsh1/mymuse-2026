@@ -8,11 +8,15 @@
   src: url('https://vwqslahndspan0rp.public.blob.vercel-storage.com/fonts/talent-regular.woff2') format('woff2') }
 @font-face { font-family: 'Talent'; font-weight: 600 900; font-display: swap;
   src: url('https://vwqslahndspan0rp.public.blob.vercel-storage.com/fonts/talent-demibold.woff2') format('woff2') }
+/* Body text trial (2026-12-20): Muse, Ravit's own family (based on Noto Sans Hebrew, OFL; licence in public/fonts/muse).
+   One variable file covers 100-900, so the body weight can be tuned without new files. Talent stays as fallback. */
+@font-face { font-family: 'Muse'; font-weight: 100 900; font-display: swap;
+  src: url('/fonts/muse/Muse-Variable.woff2') format('woff2') }
 :root {
   color-scheme: dark;
   --chrome-bg: #1b1030;
   --f-display: var(--font-karantina, 'Karantina'), 'Talent', 'Arial Narrow', sans-serif;
-  --f-body: 'Talent', 'Arial', sans-serif;
+  --f-body: 'Muse', 'Talent', 'Arial', sans-serif;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   /* header and the two heroes: wider side margin on desktop (images stay full width) */

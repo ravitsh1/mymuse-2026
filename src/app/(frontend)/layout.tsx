@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           as="font"
           type="font/woff2"
           crossOrigin=""
-          href="https://vwqslahndspan0rp.public.blob.vercel-storage.com/fonts/talent-regular.woff2"
+          href="/fonts/muse/Muse-Variable.woff2"
         />
       </head>
       <body data-shade="none">
