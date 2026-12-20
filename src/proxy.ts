@@ -52,21 +52,21 @@ const legacyTarget = (raw: string): string | null => {
   // only old slugs are mapped: new slugs (/portfolio/jullius) must pass through untouched
   if (m && m[1] in LEGACY_PROJECTS) return LEGACY_PROJECTS[m[1]] ? `/portfolio/${LEGACY_PROJECTS[m[1]]}` : '/work'
   if (/^\/portfolio_(category|tag)(\/|$)/.test(path)) return '/work'
-  // WordPress archives (blog categories, tags, author pages, the home page's /page/N): no counterpart here, so home
-  // (Search Console 404s, mapping approved by Ravit 2026-12-12)
-  if (/^\/(category|tag|author|page)(\/|$)/.test(path)) return '/'
   return null
 }
 
 /**
  * Old-site addresses that are gone for good: answered 410, so Google drops them quickly instead of retrying a 404
- * (approved 2026-12-12). The WordPress theme's sample posts (/2020/12/07/…, architecture and interior design, which
+ * (approved 2026-12-12). The WordPress archives, the theme's sample posts (/2020/12/07/…, architecture and interior design, which
  * have nothing to do with the studio), the 2016–2019 landing pages, feeds and WordPress internals.
  */
 const isGone = (raw: string) => {
   const path = raw.toLowerCase()
   return (
     /^\/(19|20)\d{2}(\/|$)/.test(path) || // dated blog posts and their archives
+    // WordPress archives (blog categories, tags, author pages, the home page's /page/N): no counterpart here. They
+    // redirected home until 2026-12-20; Ravit chose 410 (a blanket redirect home reads to Google as a missing page)
+    /^\/(category|tag|author|page)(\/|$)/.test(path) ||
     /^\/landingpages(\/|$)/.test(path) ||
     /^\/wp-(content|admin|includes|json)(\/|$)/.test(path) ||
     /^\/(wp-login\.php|xmlrpc\.php|wp-cron\.php)$/.test(path) ||
