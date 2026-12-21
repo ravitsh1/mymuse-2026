@@ -97,6 +97,7 @@ import * as migration_20261221_100000_muse_font_size from './20261221_100000_mus
 import * as migration_20261221_110000_muse_font_cover_v2 from './20261221_110000_muse_font_cover_v2';
 import * as migration_20261221_120000_muse_font_story_rewrite from './20261221_120000_muse_font_story_rewrite';
 import * as migration_20261221_130000_muse_story_link from './20261221_130000_muse_story_link';
+import * as migration_20261221_140000_muse_story_link_end from './20261221_140000_muse_story_link_end';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -587,5 +588,10 @@ export const migrations = [
     up: migration_20261221_130000_muse_story_link.up,
     down: migration_20261221_130000_muse_story_link.down,
     name: '20261221_130000_muse_story_link',
+  },
+  {
+    up: migration_20261221_140000_muse_story_link_end.up,
+    down: migration_20261221_140000_muse_story_link_end.down,
+    name: '20261221_140000_muse_story_link_end',
   },
 ];
