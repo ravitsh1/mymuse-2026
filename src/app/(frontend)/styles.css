@@ -895,3 +895,33 @@ html[data-brand] .visual .word { display: none }
   .sl-card.big a, .sl-card.flip a { grid-template-columns: 1fr }
   .sl-card.flip .sl-media { order: 0 }
 }
+
+/* ---------- Muse font showcase (/muse) ---------- */
+.st-hero h1.mu-h1 { font-family: var(--f-body); font-weight: 900; letter-spacing: -.03em; line-height: 1 }
+.mu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 36px 0 0 }
+.mu-actions a:not(.pill) { color: inherit; text-underline-offset: 4px }
+.mu-sec { margin-top: clamp(70px, 9vw, 120px) }
+.mu-sec h2 { margin: 0 0 28px; font-family: var(--f-display); font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: .9 }
+.mu-controls { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 20px; max-width: 560px; margin-bottom: 20px; font-size: 16px }
+.mu-controls[hidden] { display: none }
+.mu-controls output { display: inline-block; min-width: 4.5ch; color: var(--p-acc-sm); font-variant-numeric: tabular-nums }
+.mu-controls input[type=range] { width: 100%; accent-color: var(--b-word, #c94f86) }
+.mu-text { display: block; width: 100%; min-height: 3.6em; padding: 24px; border: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent); border-radius: 18px;
+  background: transparent; color: inherit; font-family: var(--f-body); font-weight: 450; font-size: clamp(28px, 5vw, 44px); line-height: 1.25; resize: vertical; field-sizing: content }
+.mu-text:focus-visible { outline: 3px solid var(--b-word, #c94f86); outline-offset: 3px }
+.mu-weights { list-style: none; margin: 0; padding: 0 }
+.mu-weights li { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; gap: 16px; padding-block: 10px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent) }
+.mu-w { font-size: 14px; color: var(--p-acc-sm); font-variant-numeric: tabular-nums }
+.mu-line { font-size: clamp(26px, 4vw, 48px); line-height: 1.15; overflow-wrap: anywhere }
+.mu-glyphs { margin: 0 }
+.mu-glyphs.he { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(56px, 9vw, 96px), 1fr)); gap: 4px; font-size: clamp(40px, 6vw, 72px); line-height: 1.3; text-align: center }
+.mu-glyphs.he span { padding-block: 6px; border-radius: 10px; background: color-mix(in srgb, var(--p-ink) 5%, transparent) }
+.mu-glyphs.en { margin-top: 28px; font-size: clamp(26px, 4vw, 44px); line-height: 1.35; text-align: left; overflow-wrap: anywhere }
+.mu-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: start }
+.mu-cols p { margin: 0 0 20px; font-size: 19px; line-height: 1.65 }
+.mu-cols .mu-small { font-size: 15px }
+.mu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; font-size: 17px; line-height: 1.6 }
+.mu-cols a:not(.pill) { color: inherit; text-underline-offset: 4px }
+@media (max-width: 720px) {
+  .mu-weights li { grid-template-columns: 1fr; gap: 2px }
+}
