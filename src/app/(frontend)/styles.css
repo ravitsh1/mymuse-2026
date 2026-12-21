@@ -818,7 +818,7 @@ html[data-brand] .visual .word { display: none }
 .st-label { display: inline-block; font-size: 13px; letter-spacing: .3em; color: var(--p-acc-sm); margin-bottom: 6px }
 .st-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: clamp(16px, 3vw, 40px) }
 .st-stats div { border-top: 3px solid var(--p-ink); padding-top: 16px }
-.st-stats b { display: block; text-align: right; font-family: var(--f-display); font-weight: 700; font-size: clamp(64px, 9vw, 128px); line-height: .85; color: var(--b-word) }
+.st-stats b { display: block; text-align: right; font-family: var(--f-body); font-weight: 900; letter-spacing: -.03em; font-size: clamp(52px, 7vw, 96px); line-height: 1; color: var(--b-word) }
 .st-stats span { font-size: 17px }
 .st-decision { padding: clamp(32px, 5vw, 64px); border-radius: 28px; background: #3f546e; color: #f8f6f3 }
 .st-decision .st-label { color: #e1f450 }
