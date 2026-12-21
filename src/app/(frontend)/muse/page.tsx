@@ -146,9 +146,8 @@ export default async function MusePage() {
               </li>
             </ul>
             <div>
-              <p>
-                חינם לשימוש, לשינוי ולשיתוף, ברישיון <a href="/fonts/muse/OFL.txt">SIL Open Font License 1.1</a>. Muse מבוסס על Noto
-                Sans Hebrew (Copyright 2022 The Noto Project Authors).
+              <p style={{ fontSize: 15 }}>
+                <a href="/fonts/muse/OFL.txt">רישיון הפונט</a>
               </p>
               <a className="pill" href={ZIP} download>
                 להורדה (ZIP, 330KB) <span aria-hidden="true">←</span>
