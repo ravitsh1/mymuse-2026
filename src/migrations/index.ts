@@ -93,6 +93,8 @@ import * as migration_20261220_100000_muse_font_story from './20261220_100000_mu
 import * as migration_20261220_110000_muse_font_cover from './20261220_110000_muse_font_cover';
 import * as migration_20261220_120000_muse_font_letters_text from './20261220_120000_muse_font_letters_text';
 import * as migration_20261220_130000_muse_font_publish from './20261220_130000_muse_font_publish';
+import * as migration_20261221_100000_muse_font_size from './20261221_100000_muse_font_size';
+import * as migration_20261221_110000_muse_font_cover_v2 from './20261221_110000_muse_font_cover_v2';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -563,5 +565,15 @@ export const migrations = [
     up: migration_20261220_130000_muse_font_publish.up,
     down: migration_20261220_130000_muse_font_publish.down,
     name: '20261220_130000_muse_font_publish',
+  },
+  {
+    up: migration_20261221_100000_muse_font_size.up,
+    down: migration_20261221_100000_muse_font_size.down,
+    name: '20261221_100000_muse_font_size',
+  },
+  {
+    up: migration_20261221_110000_muse_font_cover_v2.up,
+    down: migration_20261221_110000_muse_font_cover_v2.down,
+    name: '20261221_110000_muse_font_cover_v2',
   },
 ];

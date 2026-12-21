@@ -11,7 +11,7 @@
 /* Body text trial (2026-12-20): Muse, Ravit's own family (based on Noto Sans Hebrew, OFL; licence in public/fonts/muse).
    One variable file covers 100-900, so the body weight can be tuned without new files. Talent stays as fallback. */
 @font-face { font-family: 'Muse'; font-weight: 100 900; font-display: swap;
-  src: url('/fonts/muse/Muse-Variable.woff2') format('woff2') }
+  src: url('/fonts/muse/Muse-Variable.woff2?v=2') format('woff2') }
 :root {
   color-scheme: dark;
   --chrome-bg: #1b1030;
