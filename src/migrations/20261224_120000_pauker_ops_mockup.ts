@@ -3,7 +3,7 @@ import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
 
 // Pauker ops hero (2026-12-24): a screen recording under the big title still looked wrong ("זה לא נראה טוב עדיין"),
 // and Ravit found the video unnecessary there, so the hero becomes a still mockup in Pauker's colours
-// (media-import/pauker-ops/mockup.cjs, from mockup26.js): laptop + phone small and on the left, clear of the long
+// (made with a copy of mockup/remake/mockup26.js, replaced the same day): laptop + phone small and on the left, clear of the long
 // two-line title, a portrait one for mobile, and no hero video (the tour video stays in the gallery). Only while the project still has the first hero image.
 export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
   const r = await payload.find({ collection: 'projects', where: { slug: { equals: 'pauker-ops' } }, limit: 1, depth: 1, req })
