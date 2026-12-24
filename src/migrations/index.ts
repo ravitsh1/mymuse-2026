@@ -106,6 +106,7 @@ import * as migration_20261224_140000_pauker_ops_centred from './20261224_140000
 import * as migration_20261224_150000_pauker_ops_tint from './20261224_150000_pauker_ops_tint';
 import * as migration_20261224_160000_pauker_ops_sage from './20261224_160000_pauker_ops_sage';
 import * as migration_20261224_170000_pauker_ops_event_file from './20261224_170000_pauker_ops_event_file';
+import * as migration_20261224_180000_pauker_ops_story_cover from './20261224_180000_pauker_ops_story_cover';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -641,5 +642,10 @@ export const migrations = [
     up: migration_20261224_170000_pauker_ops_event_file.up,
     down: migration_20261224_170000_pauker_ops_event_file.down,
     name: '20261224_170000_pauker_ops_event_file',
+  },
+  {
+    up: migration_20261224_180000_pauker_ops_story_cover.up,
+    down: migration_20261224_180000_pauker_ops_story_cover.down,
+    name: '20261224_180000_pauker_ops_story_cover',
   },
 ];
