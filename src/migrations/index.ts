@@ -98,6 +98,16 @@ import * as migration_20261221_110000_muse_font_cover_v2 from './20261221_110000
 import * as migration_20261221_120000_muse_font_story_rewrite from './20261221_120000_muse_font_story_rewrite';
 import * as migration_20261221_130000_muse_story_link from './20261221_130000_muse_story_link';
 import * as migration_20261221_140000_muse_story_link_end from './20261221_140000_muse_story_link_end';
+import * as migration_20261224_100000_pauker_ops from './20261224_100000_pauker_ops';
+import * as migration_20261224_110000_pauker_ops_loop_framed from './20261224_110000_pauker_ops_loop_framed';
+import * as migration_20261224_120000_pauker_ops_mockup from './20261224_120000_pauker_ops_mockup';
+import * as migration_20261224_130000_pauker_ops_own_mockup from './20261224_130000_pauker_ops_own_mockup';
+import * as migration_20261224_140000_pauker_ops_centred from './20261224_140000_pauker_ops_centred';
+import * as migration_20261224_150000_pauker_ops_tint from './20261224_150000_pauker_ops_tint';
+import * as migration_20261224_160000_pauker_ops_sage from './20261224_160000_pauker_ops_sage';
+import * as migration_20261224_170000_pauker_ops_event_file from './20261224_170000_pauker_ops_event_file';
+import * as migration_20261224_180000_pauker_ops_story_cover from './20261224_180000_pauker_ops_story_cover';
+import * as migration_20261224_190000_pauker_ops_publish from './20261224_190000_pauker_ops_publish';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -593,5 +603,55 @@ export const migrations = [
     up: migration_20261221_140000_muse_story_link_end.up,
     down: migration_20261221_140000_muse_story_link_end.down,
     name: '20261221_140000_muse_story_link_end',
+  },
+  {
+    up: migration_20261224_100000_pauker_ops.up,
+    down: migration_20261224_100000_pauker_ops.down,
+    name: '20261224_100000_pauker_ops',
+  },
+  {
+    up: migration_20261224_110000_pauker_ops_loop_framed.up,
+    down: migration_20261224_110000_pauker_ops_loop_framed.down,
+    name: '20261224_110000_pauker_ops_loop_framed',
+  },
+  {
+    up: migration_20261224_120000_pauker_ops_mockup.up,
+    down: migration_20261224_120000_pauker_ops_mockup.down,
+    name: '20261224_120000_pauker_ops_mockup',
+  },
+  {
+    up: migration_20261224_130000_pauker_ops_own_mockup.up,
+    down: migration_20261224_130000_pauker_ops_own_mockup.down,
+    name: '20261224_130000_pauker_ops_own_mockup',
+  },
+  {
+    up: migration_20261224_140000_pauker_ops_centred.up,
+    down: migration_20261224_140000_pauker_ops_centred.down,
+    name: '20261224_140000_pauker_ops_centred',
+  },
+  {
+    up: migration_20261224_150000_pauker_ops_tint.up,
+    down: migration_20261224_150000_pauker_ops_tint.down,
+    name: '20261224_150000_pauker_ops_tint',
+  },
+  {
+    up: migration_20261224_160000_pauker_ops_sage.up,
+    down: migration_20261224_160000_pauker_ops_sage.down,
+    name: '20261224_160000_pauker_ops_sage',
+  },
+  {
+    up: migration_20261224_170000_pauker_ops_event_file.up,
+    down: migration_20261224_170000_pauker_ops_event_file.down,
+    name: '20261224_170000_pauker_ops_event_file',
+  },
+  {
+    up: migration_20261224_180000_pauker_ops_story_cover.up,
+    down: migration_20261224_180000_pauker_ops_story_cover.down,
+    name: '20261224_180000_pauker_ops_story_cover',
+  },
+  {
+    up: migration_20261224_190000_pauker_ops_publish.up,
+    down: migration_20261224_190000_pauker_ops_publish.down,
+    name: '20261224_190000_pauker_ops_publish',
   },
 ];
