@@ -105,7 +105,8 @@ export function Visual({ project, index, priority = false }: { project: Project;
               <MediaEl m={img} fill eager={priority} decorative sizes="100vw" quality={90} />
             )}
           </div>
-          {video?.mimeType?.startsWith('video/') && <MediaEl m={video} className="v-img v-video" />}
+          {/* a wide video over a portrait screen is cropped to a sliver: there the portrait image shows instead */}
+          {video?.mimeType?.startsWith('video/') && <MediaEl m={video} className={`v-img v-video${art ? ' v-wide-only' : ''}`} />}
           <div className="v-shade" />
         </>
       ) : (

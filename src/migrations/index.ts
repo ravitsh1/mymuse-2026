@@ -99,6 +99,7 @@ import * as migration_20261221_120000_muse_font_story_rewrite from './20261221_1
 import * as migration_20261221_130000_muse_story_link from './20261221_130000_muse_story_link';
 import * as migration_20261221_140000_muse_story_link_end from './20261221_140000_muse_story_link_end';
 import * as migration_20261224_100000_pauker_ops from './20261224_100000_pauker_ops';
+import * as migration_20261224_110000_pauker_ops_loop_framed from './20261224_110000_pauker_ops_loop_framed';
 export const migrations = [
   {
     up: migration_20261024_070442_initial.up,
@@ -599,5 +600,10 @@ export const migrations = [
     up: migration_20261224_100000_pauker_ops.up,
     down: migration_20261224_100000_pauker_ops.down,
     name: '20261224_100000_pauker_ops',
+  },
+  {
+    up: migration_20261224_110000_pauker_ops_loop_framed.up,
+    down: migration_20261224_110000_pauker_ops_loop_framed.down,
+    name: '20261224_110000_pauker_ops_loop_framed',
   },
 ];

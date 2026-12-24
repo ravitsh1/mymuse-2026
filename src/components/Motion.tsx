@@ -41,7 +41,11 @@ export function Motion() {
     let timer: ReturnType<typeof setTimeout> | null = null
     let lastP = 0
 
-    if (!reduce) $$<HTMLVideoElement>('video[data-autoplay]').forEach((v) => v.play().catch(() => {}))
+    // hidden ones (display: none, e.g. the hero video on a portrait screen) stay unloaded: they have preload="none"
+    if (!reduce)
+      $$<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+        if (getComputedStyle(v).display !== 'none') v.play().catch(() => {})
+      })
 
     const go = (href: string) => {
       if (busy) return
